@@ -1,0 +1,291 @@
+.home-modern {
+  display: grid;
+  gap: 24px;
+  color: #fff8ea;
+}
+
+.home-modern__hero,
+.home-modern__panel,
+.home-modern__cta,
+.home-modern__footer {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 193, 7, 0.18);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.2);
+}
+
+.home-modern__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.9fr) minmax(240px, 0.7fr);
+  gap: 24px;
+  padding: 32px;
+  min-height: 480px;
+  background:
+    radial-gradient(circle at top right, rgba(255, 193, 7, 0.18), transparent 24%),
+    linear-gradient(135deg, #17110d, #25180f 55%, #3a210d);
+}
+
+.home-modern__eyebrow,
+.home-modern__section-tag {
+  margin: 0 0 10px;
+  color: #ffc94b;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.home-modern__hero-copy h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 4.6vw, 4.2rem);
+  line-height: 1.02;
+  font-weight: 900;
+  color: #fff9ee;
+}
+
+.home-modern__lead {
+  max-width: 640px;
+  margin: 18px 0 0;
+  color: rgba(255, 248, 234, 0.82);
+  font-size: 1.04rem;
+  line-height: 1.8;
+}
+
+.home-modern__hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.home-modern__hero-actions .btn {
+  border-radius: 999px;
+  font-weight: 800;
+  padding-left: 1.4rem;
+  padding-right: 1.4rem;
+}
+
+.home-modern__hero-actions .btn-primary {
+  border: none;
+  background: linear-gradient(135deg, #ffbf1f, #ff8f1f);
+  color: #2a1606;
+}
+
+.home-modern__hero-actions .btn-outline-light {
+  border-width: 2px;
+}
+
+.home-modern__hero-stats {
+  display: grid;
+  gap: 14px;
+}
+
+.home-modern__hero-image {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+}
+
+.home-modern__hero-image img {
+  max-height: 420px;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 34px rgba(0, 0, 0, 0.35));
+}
+
+.home-modern__stat {
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.home-modern__stat-value {
+  display: block;
+  font-size: 2rem;
+  font-weight: 900;
+  color: #fff3c0;
+  line-height: 1;
+}
+
+.home-modern__stat-label {
+  display: block;
+  margin-top: 6px;
+  color: rgba(255, 248, 234, 0.72);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.home-modern__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 24px;
+}
+
+.home-modern__panel {
+  padding: 28px;
+  background: linear-gradient(180deg, rgba(32, 24, 18, 0.98), rgba(17, 14, 11, 0.98));
+}
+
+.home-modern__panel h2,
+.home-modern__cta h2 {
+  margin: 0 0 14px;
+  font-size: 1.95rem;
+  font-weight: 800;
+  color: #fff7e5;
+}
+
+.home-modern__panel p,
+.home-modern__cta p {
+  margin: 0;
+  color: rgba(255, 248, 234, 0.8);
+  line-height: 1.8;
+}
+
+.home-modern__story-image {
+  margin: 18px 0;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 193, 7, 0.14);
+}
+
+.home-modern__story-image img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.home-modern__highlight-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.home-modern__highlight {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 193, 7, 0.14);
+  color: #fff9ee;
+}
+
+.home-modern__highlight-badge {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffbf1f, #ff8f1f);
+  color: #2b1607;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.home-modern__cta {
+  padding: 32px;
+  text-align: center;
+  background:
+    radial-gradient(circle at center, rgba(255, 193, 7, 0.16), transparent 26%),
+    linear-gradient(180deg, rgba(35, 24, 15, 0.98), rgba(18, 14, 11, 0.98));
+}
+
+.home-modern__cta p {
+  max-width: 700px;
+  margin: 0 auto 20px;
+}
+
+.home-modern__cta .btn-primary {
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffbf1f, #ff8f1f);
+  color: #2a1606;
+  font-weight: 800;
+}
+
+.home-modern__footer {
+  padding: 18px 24px;
+  text-align: center;
+  background: rgba(21, 16, 12, 0.92);
+}
+
+.home-modern__footer p {
+  margin: 0;
+  color: rgba(255, 248, 234, 0.65);
+}
+
+@media (max-width: 992px) {
+  .home-modern__hero,
+  .home-modern__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-modern__hero-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .home-modern__hero-image {
+    order: 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-modern {
+    gap: 18px;
+  }
+
+  .home-modern__hero,
+  .home-modern__panel,
+  .home-modern__cta,
+  .home-modern__footer {
+    padding: 22px 18px;
+    border-radius: 22px;
+  }
+
+  .home-modern__hero {
+    min-height: auto;
+  }
+
+  .home-modern__hero-copy h1,
+  .home-modern__panel h2,
+  .home-modern__cta h2 {
+    font-size: 1.9rem;
+  }
+
+  .home-modern__hero-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .home-modern__hero-image img {
+    max-height: 280px;
+  }
+
+  .home-modern__hero-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .home-modern__hero,
+  .home-modern__panel,
+  .home-modern__cta,
+  .home-modern__footer {
+    padding: 18px 14px;
+  }
+
+  .home-modern__hero-copy h1,
+  .home-modern__panel h2,
+  .home-modern__cta h2 {
+    font-size: 1.6rem;
+  }
+
+  .home-modern__lead,
+  .home-modern__panel p,
+  .home-modern__cta p,
+  .home-modern__highlight {
+    font-size: 0.95rem;
+  }
+}

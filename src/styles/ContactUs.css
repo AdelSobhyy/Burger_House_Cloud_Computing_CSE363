@@ -1,0 +1,242 @@
+.contact-modern {
+  display: grid;
+  gap: 24px;
+  color: #fff8ea;
+}
+
+.contact-modern__hero,
+.contact-modern__card,
+.contact-modern__panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 193, 7, 0.16);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.2);
+}
+
+.contact-modern__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
+  gap: 24px;
+  padding: 32px;
+  background:
+    radial-gradient(circle at top right, rgba(255, 193, 7, 0.18), transparent 24%),
+    linear-gradient(135deg, #17110d, #25180f 55%, #3a210d);
+}
+
+.contact-modern__eyebrow,
+.contact-modern__panel-tag,
+.contact-modern__card-label {
+  margin: 0 0 10px;
+  color: #ffc94b;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.contact-modern__hero-copy h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1.05;
+  font-weight: 900;
+}
+
+.contact-modern__lead {
+  max-width: 620px;
+  margin: 18px 0 0;
+  color: rgba(255, 248, 234, 0.82);
+  font-size: 1.04rem;
+}
+
+.contact-modern__brand-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.contact-modern__brand-card img {
+  width: 120px;
+  margin-bottom: 18px;
+}
+
+.contact-modern__brand-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.6rem;
+  color: #fff4cb;
+}
+
+.contact-modern__brand-card p {
+  margin: 0;
+  color: rgba(255, 248, 234, 0.78);
+  line-height: 1.7;
+}
+
+.contact-modern__brand-photo {
+  margin-top: 18px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 193, 7, 0.14);
+}
+
+.contact-modern__brand-photo img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.contact-modern__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.contact-modern__card {
+  padding: 22px;
+  background: linear-gradient(180deg, rgba(47, 47, 47, 0.96), rgba(26, 26, 26, 0.98));
+}
+
+.contact-modern__card-value {
+  display: inline-block;
+  margin: 0 0 12px;
+  color: #fff5d0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.contact-modern__card-value:hover {
+  color: #ffc94b;
+}
+
+.contact-modern__card-note {
+  margin: 0;
+  color: rgba(255, 248, 234, 0.76);
+  line-height: 1.7;
+}
+
+.contact-modern__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+  gap: 24px;
+}
+
+.contact-modern__panel {
+  padding: 28px;
+  background: linear-gradient(180deg, rgba(32, 24, 18, 0.98), rgba(17, 14, 11, 0.98));
+}
+
+.contact-modern__panel h3 {
+  margin: 0 0 14px;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #fff7e5;
+}
+
+.contact-modern__panel p {
+  margin: 0;
+  color: rgba(255, 248, 234, 0.8);
+  line-height: 1.75;
+}
+
+.contact-modern__panel p + p {
+  margin-top: 14px;
+}
+
+.contact-modern__socials {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.contact-modern__socials a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 193, 7, 0.14);
+  color: #fff9ee;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-modern__socials a:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 193, 7, 0.36);
+}
+
+.contact-modern__social-badge {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffbf1f, #ff8f1f);
+  color: #2b1607;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+@media (max-width: 992px) {
+  .contact-modern__hero,
+  .contact-modern__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-modern__cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-modern {
+    gap: 18px;
+  }
+
+  .contact-modern__hero,
+  .contact-modern__card,
+  .contact-modern__panel {
+    padding: 22px 18px;
+    border-radius: 22px;
+  }
+
+  .contact-modern__hero-copy h2,
+  .contact-modern__panel h3 {
+    font-size: 1.8rem;
+  }
+
+  .contact-modern__brand-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .contact-modern__hero,
+  .contact-modern__card,
+  .contact-modern__panel {
+    padding: 18px 14px;
+  }
+
+  .contact-modern__hero-copy h2,
+  .contact-modern__panel h3 {
+    font-size: 1.55rem;
+  }
+
+  .contact-modern__lead,
+  .contact-modern__panel p,
+  .contact-modern__card-note,
+  .contact-modern__socials a {
+    font-size: 0.95rem;
+  }
+
+  .contact-modern__card-value {
+    font-size: 1.05rem;
+  }
+}

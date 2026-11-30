@@ -1,0 +1,431 @@
+.menu-modern {
+  display: grid;
+  gap: 24px;
+  color: #fff8ea;
+}
+
+.menu-modern__hero,
+.menu-modern__menu-panel,
+.menu-modern__summary-panel,
+.menu-modern__orders-panel,
+.menu-modern__card,
+.menu-modern__history-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 193, 7, 0.16);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.2);
+}
+
+.menu-modern__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.9fr);
+  gap: 24px;
+  padding: 32px;
+  background:
+    radial-gradient(circle at top right, rgba(255, 193, 7, 0.18), transparent 24%),
+    linear-gradient(135deg, #17110d, #25180f 55%, #3a210d);
+}
+
+.menu-modern__eyebrow {
+  margin: 0 0 10px;
+  color: #ffc94b;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.menu-modern__hero-copy h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1.05;
+  font-weight: 900;
+}
+
+.menu-modern__lead {
+  max-width: 620px;
+  margin: 18px 0 0;
+  color: rgba(255, 248, 234, 0.82);
+  font-size: 1.04rem;
+}
+
+.menu-modern__hero-stats {
+  display: grid;
+  gap: 14px;
+}
+
+.menu-modern__stat {
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.menu-modern__stat-value {
+  display: block;
+  font-size: 2rem;
+  font-weight: 900;
+  color: #fff3c0;
+  line-height: 1;
+}
+
+.menu-modern__stat-label {
+  display: block;
+  margin-top: 6px;
+  color: rgba(255, 248, 234, 0.72);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.menu-modern__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.82fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.menu-modern__menu-panel,
+.menu-modern__summary-panel,
+.menu-modern__orders-panel {
+  padding: 28px;
+  background: linear-gradient(180deg, rgba(32, 24, 18, 0.98), rgba(17, 14, 11, 0.98));
+}
+
+.menu-modern__section-head {
+  margin-bottom: 18px;
+}
+
+.menu-modern__section-head h3 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #fff7e5;
+}
+
+.menu-modern__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.menu-modern__card {
+  background: linear-gradient(180deg, rgba(47, 47, 47, 0.96), rgba(26, 26, 26, 0.98));
+}
+
+.menu-modern__image-wrap {
+  position: relative;
+  height: 230px;
+}
+
+.menu-modern__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.menu-modern__badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(17, 14, 11, 0.82);
+  color: #fff0b6;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.menu-modern__card-body {
+  padding: 18px;
+}
+
+.menu-modern__card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.menu-modern__card h4,
+.menu-modern__history-card h4 {
+  margin: 0;
+  color: #fff4cb;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.menu-modern__price {
+  color: #ffc94b;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.menu-modern__card p {
+  margin: 0 0 16px;
+  color: rgba(255, 248, 234, 0.76);
+  line-height: 1.7;
+}
+
+.menu-modern .btn-primary {
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffbf1f, #ff8f1f);
+  color: #2a1606;
+  font-weight: 800;
+}
+
+.order-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.menu-modern__cart-list {
+  display: grid;
+  gap: 12px;
+}
+
+.menu-modern__cart-item,
+.menu-modern__order-item,
+.menu-modern__edit-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 193, 7, 0.12);
+}
+
+.menu-modern__cart-item p,
+.menu-modern__status,
+.menu-modern__notes {
+  margin: 6px 0 0;
+  color: rgba(255, 248, 234, 0.76);
+}
+
+.menu-modern__cart-item-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.menu-modern__cart-item-side span,
+.menu-modern__updated-total,
+.menu-modern__order-item strong {
+  color: #fff4cb;
+  font-weight: 800;
+}
+
+.menu-modern__total-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 18px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(255, 193, 7, 0.18), rgba(255, 143, 31, 0.12));
+}
+
+.menu-modern__total-card strong {
+  color: #ffcf66;
+  font-size: 1.3rem;
+}
+
+.order-summary label,
+.order-summary .form-control,
+.menu-modern__history-card .form-control {
+  color: #fff8ea;
+}
+
+.order-summary textarea,
+.menu-modern__history-card textarea.form-control {
+  background: rgba(255, 251, 242, 0.96);
+  color: #2a1a10;
+  border-radius: 18px;
+  border: 1px solid rgba(125, 90, 54, 0.18);
+}
+
+.menu-modern .btn-success,
+.menu-modern .btn-warning,
+.menu-modern .btn-danger,
+.menu-modern .btn-outline-light,
+.menu-modern .btn-secondary {
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.menu-modern__empty {
+  padding: 34px 24px;
+  border-radius: 24px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(255, 248, 231, 0.95), rgba(255, 241, 205, 0.88));
+  border: 1px dashed rgba(169, 106, 19, 0.35);
+}
+
+.menu-modern__empty-icon {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 14px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 193, 7, 0.18);
+  color: #9a6400;
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+.menu-modern__empty h4 {
+  margin: 0 0 8px;
+  color: #41240e;
+}
+
+.menu-modern__empty p {
+  margin: 0;
+  color: #755432;
+}
+
+.menu-modern__response {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 193, 7, 0.12);
+  color: #ffcf66;
+  font-weight: 600;
+}
+
+.menu-modern__history {
+  display: grid;
+  gap: 16px;
+}
+
+.menu-modern__history-card {
+  padding: 22px;
+  background: linear-gradient(180deg, rgba(47, 47, 47, 0.96), rgba(26, 26, 26, 0.98));
+}
+
+.menu-modern__history-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.menu-modern__history-top small {
+  color: rgba(255, 248, 234, 0.58);
+}
+
+.menu-modern__edit-block h5 {
+  margin: 0 0 14px;
+  color: #ffcf66;
+}
+
+.menu-modern__edit-actions,
+.menu-modern__history-actions,
+.menu-modern__quick-add {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.menu-modern__order-items {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 1200px) {
+  .menu-modern__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 992px) {
+  .menu-modern__hero,
+  .menu-modern__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-modern__hero-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .menu-modern {
+    gap: 18px;
+  }
+
+  .menu-modern__hero,
+  .menu-modern__menu-panel,
+  .menu-modern__summary-panel,
+  .menu-modern__orders-panel,
+  .menu-modern__card,
+  .menu-modern__history-card {
+    border-radius: 22px;
+  }
+
+  .menu-modern__hero,
+  .menu-modern__menu-panel,
+  .menu-modern__summary-panel,
+  .menu-modern__orders-panel,
+  .menu-modern__history-card {
+    padding: 22px 18px;
+  }
+
+  .menu-modern__hero-copy h2,
+  .menu-modern__section-head h3 {
+    font-size: 1.8rem;
+  }
+
+  .menu-modern__hero-stats,
+  .menu-modern__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-modern__history-top,
+  .menu-modern__card-top,
+  .menu-modern__cart-item,
+  .menu-modern__order-item,
+  .menu-modern__edit-item {
+    flex-direction: column;
+  }
+
+  .menu-modern__cart-item-side {
+    align-items: flex-start;
+  }
+
+  .menu-modern__history-actions .btn,
+  .menu-modern__quick-add .btn,
+  .menu-modern__edit-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .menu-modern__hero,
+  .menu-modern__menu-panel,
+  .menu-modern__summary-panel,
+  .menu-modern__orders-panel,
+  .menu-modern__history-card {
+    padding: 18px 14px;
+  }
+
+  .menu-modern__hero-copy h2,
+  .menu-modern__section-head h3 {
+    font-size: 1.55rem;
+  }
+
+  .menu-modern__image-wrap {
+    height: 210px;
+  }
+}
