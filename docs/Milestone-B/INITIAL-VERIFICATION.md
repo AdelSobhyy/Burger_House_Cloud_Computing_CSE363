@@ -10,6 +10,6 @@ Environment: Windows Docker Engine 29.6.2 and Compose 5.3.1. Tests ran against t
 - Customer registration/login and admin login: passed.
 - Order creation, same order customer retrieval, same order admin retrieval, admin status update, customer retrieval of updated status: passed.
 - Customer access to admin endpoint: denied, as expected.
-- Container recreation persistence test: started; result not yet verified at time of this record.
+- Container recreation persistence test: passed. All three services became healthy after forced recreation, and the same synthetic order was retrieved. MongoDB port publication inspection: passed (no published port). Test script exit code: 0. Synthetic order ID: 6b0d9b27b9b6824cd6cbc1db.
 
 Reproduce with scripts/test-local.ps1. These are API-level tests, not a full browser UI test. AWS VPC, EC2, EBS, S3, IAM, and AWS CLI testing have not been performed. Measured image-size comparison remains outstanding. The team must review AI-assisted changes and add actual individual contribution records.
