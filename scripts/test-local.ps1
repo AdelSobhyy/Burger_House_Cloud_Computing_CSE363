@@ -21,15 +21,15 @@ $id=$o._id
 Assert ($id -and $o.total -eq 50) 'Order created'
 Assert (@((Api GET '/order/mine' $null $ct)|Where-Object {$_._id -eq $id}).Count -eq 1) 'Customer retrieves same order'
 Assert (@((Api GET '/admin/dashboard' $null $at).orders|Where-Object {$_._id -eq $id}).Count -eq 1) 'Admin retrieves same order'
-$updated=(Api PUT "/admin/orders/$id" @{status='completed'} $at).order
-Assert ($updated.status -eq 'completed') 'Admin updates status'
-Assert (@((Api GET '/order/mine' $null $ct)|Where-Object {$_._id -eq $id -and $_.status -eq 'completed'}).Count -eq 1) 'Customer sees updated status'
+$updated=(Api PUT "/admin/orders/$id" @{status='ready'} $at).order
+Assert ($updated.status -eq 'ready') 'Admin updates status'
+Assert (@((Api GET '/order/mine' $null $ct)|Where-Object {$_._id -eq $id -and $_.status -eq 'ready'}).Count -eq 1) 'Customer sees updated status'
 $denied=$false
 try {$null=Api GET '/admin/dashboard' $null $ct}catch{$denied=([int]$_.Exception.Response.StatusCode -in @(401,403))}
 Assert $denied 'Customer denied admin endpoint'
 docker compose up -d --force-recreate --wait --wait-timeout 180
 if($LASTEXITCODE -ne 0){throw 'Container recreation failed'}
-Assert (@((Api GET '/order/mine' $null $ct)|Where-Object {$_._id -eq $id -and $_.status -eq 'completed'}).Count -eq 1) 'Same order persists after container recreation'
+Assert (@((Api GET '/order/mine' $null $ct)|Where-Object {$_._id -eq $id -and $_.status -eq 'ready'}).Count -eq 1) 'Same order persists after container recreation'
 $ports=docker inspect --format '{{json .HostConfig.PortBindings}}' burger-house-cse363-mongodb-1
 Assert ($ports -in @('{}','null')) 'MongoDB port not published'
 Write-Output "Synthetic order ID: $id"

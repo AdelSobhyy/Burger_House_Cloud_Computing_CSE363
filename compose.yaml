@@ -18,14 +18,14 @@ services:
     build: ./backend
     environment:
       PORT: "5000"
-      MONGO_URI: "mongodb://${MONGO_USER:?set MONGO_USER}:${MONGO_PASSWORD:?set MONGO_PASSWORD}@mongodb:27017/burgerhouse?authSource=admin"
+      MONGO_URI: "mongodb://${MONGO_APP_USER:?set MONGO_APP_USER}:${MONGO_APP_PASSWORD:?set MONGO_APP_PASSWORD}@mongodb:27017/burgerhouse?authSource=burgerhouse"
       JWT_SECRET: "${JWT_SECRET:?set JWT_SECRET}"
       ADMIN_EMAIL: "${ADMIN_EMAIL:?set ADMIN_EMAIL}"
       ADMIN_PASSWORD: "${ADMIN_PASSWORD:?set ADMIN_PASSWORD}"
       ADMIN_NAME: "${ADMIN_NAME:-Demo Administrator}"
     depends_on:
-      mongodb:
-        condition: service_healthy
+      mongo-init:
+        condition: service_completed_successfully
     networks: [web, data]
     restart: unless-stopped
     healthcheck:
@@ -34,6 +34,23 @@ services:
       timeout: 5s
       retries: 5
       start_period: 20s
+  mongo-init:
+    image: mongo:7.0
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: "${MONGO_USER:?set MONGO_USER}"
+      MONGO_INITDB_ROOT_PASSWORD: "${MONGO_PASSWORD:?set MONGO_PASSWORD}"
+      MONGO_APP_USER: "${MONGO_APP_USER:?set MONGO_APP_USER}"
+      MONGO_APP_PASSWORD: "${MONGO_APP_PASSWORD:?set MONGO_APP_PASSWORD}"
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - 'mongosh --host mongodb --quiet --username "$$MONGO_INITDB_ROOT_USERNAME" --password "$$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin --file /provision-app-user.js'
+    volumes:
+      - ./mongo/provision-app-user.js:/provision-app-user.js:ro
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks: [data]
+    restart: "no"
   mongodb:
     image: mongo:7.0
     environment:

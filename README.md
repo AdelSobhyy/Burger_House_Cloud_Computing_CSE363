@@ -21,7 +21,10 @@ Continue the existing React / Express / MongoDB restaurant application by implem
 ## Original application
 Source: https://github.com/AdelSobhyy/Burger_House_Project
 
-The original NoSQL academic application is imported as a baseline snapshot, not claimed as new CSE363 implementation. Original Git history remains with the upstream project; this repository starts fresh to avoid importing unreviewed historical secrets. Existing app instructions are in [the original README](docs/Original-Application/README.md). Application functionality has not been tested during this import.
+The original NoSQL academic application is imported as a baseline snapshot, not claimed as new CSE363 implementation. Original Git history remains with the upstream project; this repository starts fresh to avoid importing unreviewed historical secrets. Existing app instructions are in [the original README](docs/Original-Application/README.md). Baseline import was not tested; the initial local API workflows and persistence subsequently passed on the milestone-b branch.
 
 ## Security and collaboration
 Keep this repository private. Never commit actual environment files, keys, AWS credentials, or real customer data. Use the `.env.example` files as templates. Review changes through branches and pull requests; maintain individual contribution records. Disclose and verify AI assistance in the final submission. The proposal includes student IDs, so do not make the repository public without reviewing personal information and course materials.
+
+## Local Docker setup
+See [team setup](docs/Milestone-B/TEAM-SETUP.md) for reproducible startup, demo data, and testing. AWS is not yet provisioned.
