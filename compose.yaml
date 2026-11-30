@@ -1,0 +1,57 @@
+name: burger-house-cse363
+services:
+  frontend:
+    build: .
+    ports:
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [web]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  backend:
+    build: ./backend
+    environment:
+      PORT: "5000"
+      MONGO_URI: "mongodb://${MONGO_USER:?set MONGO_USER}:${MONGO_PASSWORD:?set MONGO_PASSWORD}@mongodb:27017/burgerhouse?authSource=admin"
+      JWT_SECRET: "${JWT_SECRET:?set JWT_SECRET}"
+      ADMIN_EMAIL: "${ADMIN_EMAIL:?set ADMIN_EMAIL}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:?set ADMIN_PASSWORD}"
+      ADMIN_NAME: "${ADMIN_NAME:-Demo Administrator}"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks: [web, data]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+  mongodb:
+    image: mongo:7.0
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: "${MONGO_USER:?set MONGO_USER}"
+      MONGO_INITDB_ROOT_PASSWORD: "${MONGO_PASSWORD:?set MONGO_PASSWORD}"
+    volumes:
+      - type: bind
+        source: "${MONGO_DATA_PATH:-./data/mongo}"
+        target: /data/db
+    networks: [data]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --host mongodb --quiet --eval 'quit(db.adminCommand({ping:1}).ok === 1 ? 0 : 1)'"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+networks:
+  web:
+  data:
+    internal: true
