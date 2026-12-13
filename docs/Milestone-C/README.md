@@ -1,3 +1,7 @@
-# Milestone-C
+# Burger House Milestone C
 
-Reserved for upcoming CSE363 work. No implementation or evidence is claimed yet.
+- [Technical report](REPORT.md)
+- [AWS deployment and recovery](DEPLOYMENT.md)
+- [AWS resource and test evidence](AWS-EVIDENCE.md)
+- [Verification and demonstration](VERIFICATION.md)
+- [Architecture diagram](Architecture.png)

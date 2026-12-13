@@ -1,14 +1,14 @@
 # Burger House | CSE363 Cloud Computing Project
 
-Alamein International University — six-member team.
+Alamein International University â€” six-member team.
 
 ## Project scope
 Continue the existing React / Express / MongoDB restaurant application by implementing the CSE363 cloud requirements. Proposed target: one Linux EC2 host in a custom VPC public subnet, three Docker Compose services, internal MongoDB, separate EBS data volume and snapshots, private versioned S3 exports, LabInstanceProfile and repeatable AWS CLI operations.
 
 ## Status
 - Milestone A (Week 11): proposal completed as reported by the team; instructor approval not independently verified. See [proposal](docs/Milestone-A/Burger_House_CSE363_Proposal.pdf).
-- Milestone B (Week 13): pending — local Compose, functional workflow and EC2/VPC evidence.
-- Milestone C (Week 14): pending — complete deployment, tests, report, research and contribution evidence.
+- Milestone B (Week 13): pending â€” local Compose, functional workflow and EC2/VPC evidence.
+- Milestone C (Week 14): pending â€” complete deployment, tests, report, research and contribution evidence.
 
 ## Repository layout
 - `src/`, `public/`: existing React application.
@@ -27,4 +27,4 @@ The original NoSQL academic application is imported as a baseline snapshot, not 
 Keep this repository private. Never commit actual environment files, keys, AWS credentials, or real customer data. Use the `.env.example` files as templates. Review changes through branches and pull requests; maintain individual contribution records. Disclose and verify AI assistance in the final submission. The proposal includes student IDs, so do not make the repository public without reviewing personal information and course materials.
 
 ## Local Docker setup
-See [team setup](docs/Milestone-B/TEAM-SETUP.md) for reproducible startup, demo data, and testing. AWS is not yet provisioned.
+See [team setup](docs/Milestone-B/TEAM-SETUP.md) for reproducible startup, demo data, and testing. AWS configuration and recovery are documented in the [deployment guide](docs/Milestone-C/DEPLOYMENT.md).

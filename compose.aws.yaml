@@ -1,0 +1,8 @@
+services:
+  mongodb:
+    volumes:
+      - type: bind
+        source: /srv/burger-house-data/mongo
+        target: /data/db
+        bind:
+          create_host_path: false
