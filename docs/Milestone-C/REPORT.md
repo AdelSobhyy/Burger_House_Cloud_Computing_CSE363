@@ -82,16 +82,16 @@ The implementation preserves the earlier application workflows and connects the 
 
 ## Appendix A. Team contributions
 
-Record one verified line of evidence per member and add supporting entries as needed.
+Lead assignments follow [the Milestone A proposal](../Milestone-A/Burger_House_CSE363_Proposal.pdf). The evidence column identifies individually attributable GitHub changes and links to team results where individual work remains unverified. Dates refer to individually attributable commits.
 
-| Member | Lead area | Actual task | Date | Commit or evidence |
-|---|---|---|---|---|
-| Pending team verification | Solution architecture and research | | | |
-| Pending team verification | AWS compute and networking | | | |
-| Pending team verification | Identity and storage | | | |
-| Pending team verification | Docker and deployment | | | |
-| Pending team verification | Automation and cost | | | |
-| Pending team verification | Testing and documentation | | | |
+| Member | Lead area | Assigned work | Verified individual contribution | Date | Evidence |
+|---|---|---|---|---|---|
+| Adel Sobhy | Solution architecture and research | Architecture, alternatives and trade-off analysis | Imported the Milestone A package, added the initial Compose deployment, recorded local validation, and merged the Milestone C deployment PR. | 30 Nov and 13 Dec 2026 | [Proposal import](https://github.com/AdelSobhyy/Burger_House_Cloud_Computing_CSE363/commit/61e5d9a), [Compose deployment](https://github.com/AdelSobhyy/Burger_House_Cloud_Computing_CSE363/commit/8f54700), [Local verification](https://github.com/AdelSobhyy/Burger_House_Cloud_Computing_CSE363/commit/da10e3c), [PR #1](https://github.com/AdelSobhyy/Burger_House_Cloud_Computing_CSE363/pull/1) |
+| Marwan Tamer | AWS compute and networking | EC2, VPC, subnets, routing and security groups | Individual contribution pending confirmation. | Pending | [AWS deployment evidence](AWS-EVIDENCE.md) |
+| Rodina Bakr | Identity and storage | IAM, EBS, S3, permissions, backup and recovery | Updated the project README with the Milestone B and C verification status. Individual IAM and storage work remains pending confirmation. | 13 Dec 2026 | [README update](https://github.com/AdelSobhyy/Burger_House_Cloud_Computing_CSE363/commit/634e84a), [AWS deployment evidence](AWS-EVIDENCE.md) |
+| Nourhan Mostafa | Docker and deployment | Dockerfiles, Compose, container networking and deployment | Individual contribution pending confirmation. | Pending | [Deployment guide](DEPLOYMENT.md), [Verification matrix](VERIFICATION.md) |
+| Basma Ashraf | Automation and cost | AWS CLI scripts, monitoring, cost estimate and cleanup | Individual contribution pending confirmation. | Pending | [Deployment guide](DEPLOYMENT.md), [Verification matrix](VERIFICATION.md) |
+| Mostafa Kassab | Testing and documentation | Test cases, README, report, contribution log and final deliverables | Individual contribution pending confirmation. | Pending | [Verification matrix](VERIFICATION.md) |
 
 ## Appendix B. AI assistance
 
