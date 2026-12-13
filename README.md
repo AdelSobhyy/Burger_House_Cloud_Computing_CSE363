@@ -7,8 +7,8 @@ Continue the existing React / Express / MongoDB restaurant application by implem
 
 ## Status
 - Milestone A (Week 11): proposal completed as reported by the team; instructor approval not independently verified. See [proposal](docs/Milestone-A/Burger_House_CSE363_Proposal.pdf).
-- Milestone B (Week 13): pending â€” local Compose, functional workflow and EC2/VPC evidence.
-- Milestone C (Week 14): pending â€” complete deployment, tests, report, research and contribution evidence.
+- **Milestone B (Week 13)** — The checkpoint documents local Compose, a working order workflow, persistence after container recreation, and EC2/VPC setup. See [local verification](docs/Milestone-B/INITIAL-VERIFICATION.md).
+- **Milestone C (Week 14)** — The [verification matrix](docs/Milestone-C/VERIFICATION.md) records passes for T1–T8 in the 13 December Learner Lab run. See the [technical report](docs/Milestone-C/REPORT.md) and [AWS evidence](docs/Milestone-C/AWS-EVIDENCE.md). Individual team contributions and the final live rehearsal are pending confirmation.
 
 ## Repository layout
 - `src/`, `public/`: existing React application.
