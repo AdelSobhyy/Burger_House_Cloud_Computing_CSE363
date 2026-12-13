@@ -28,7 +28,20 @@ Traffic flows from the browser to Internet Gateway to the public-subnet EC2 host
 | EC2 report reader | `s3:ListBucketVersions`, `s3:GetObject`, `s3:GetObjectVersion` | Project bucket and the report prefix. Verify a prior version and a current version. |
 | Authorized lab operator | Relevant EC2 describe calls, snapshot and restore operations, and network inspection | Teaching account permissions and identified project resources. Record allowed actions and a denied harmless read permitted by the course. |
 
-The matrix describes the intended access envelope. The teaching environment supplies the actual role policy. Record its effective scope and any deviation. Temporary credentials from the instance profile avoid maintaining access keys on the server. The S3 exporter checks bucket versioning and Block Public Access before uploading. On the EC2 host, verify the role-based operation and record a known unauthorized operation. [AWS EC2 IAM roles](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html)
+### Observed Learner Lab permissions
+
+The EC2 instance used the AWS Academy-provided `LabInstanceProfile`. The EC2 session identified itself as an assumed `LabRole` via `aws sts get-caller-identity`. The instance profile supplies temporary credentials. The permission matrix above describes the application's intended access. The results below describe the effective access observed on 13 December 2026 in the replacement Learner Lab account.
+
+| Operation | Observed result |
+|---|---|
+| Read project bucket versioning and Block Public Access | Allowed. Versioning was enabled, and all four public-access blocks were on. |
+| Write and retrieve the private report | Allowed. The role wrote two encrypted versions of `reports/order-summary.json`, listed the versions, and retrieved each by its version ID. |
+| Retrieve the report without AWS credentials | Denied. The unsigned request failed, confirming the object was private. |
+| `aws iam get-account-authorization-details` | Allowed. This IAM read is broader than the access needed by the report exporter. |
+| `aws organizations describe-organization` | Denied with `AccessDeniedException` in the same role session. |
+| Read VPC inventory in `eu-central-1` | Denied with `UnauthorizedOperation`. The response identified an explicit service-control-policy denial. |
+
+These observations cover the tested operations. A complete managed-policy inventory and the role's effective permissions for untested actions are unverified. See the [recorded IAM and S3 evidence](AWS-EVIDENCE.md#iam-and-private-s3) and [AWS EC2 IAM roles](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html).
 
 MongoDB writes to an EBS filesystem through a bind mount. A container writable layer is tied to that container, and a managed Docker volume persists independently of it on the host. The dedicated EBS volume additionally gives the team control over the AWS volume identity and snapshot lifecycle. The cloud override disables implicit host directory creation, and the wrapper checks that the data mount is present. A systemd mount dependency is part of host setup so Docker waits for the data mount on reboot. Export reports live in S3 as whole objects. A stable report key enables prior-version recovery when the latest report is replaced. [AWS EBS volume setup](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-using-volumes.html) Â· [S3 Versioning](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html)
 
