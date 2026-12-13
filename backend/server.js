@@ -55,6 +55,11 @@ mongoose.connect(config.mongoUri, {
   console.error('MongoDB connection error:', err);
 });
 
+app.get('/healthz', (req, res) => {
+  const ready = mongoose.connection.readyState === 1;
+  res.status(ready ? 200 : 503).json({ status: ready ? 'ok' : 'unavailable' });
+});
+
 // Routes
 app.use('/auth', authRoutes);
 app.use('/reservation', reservationRoutes);

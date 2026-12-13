@@ -1,0 +1,13 @@
+Burger House Milestone C source checks
+2026-12-13, Cairo date
+
+PASS Bash syntax checks for all AWS scripts.
+PASS Node syntax check for the order exporter.
+PASS Compose override YAML parses and sets the intended EBS source and MongoDB target.
+PASS Exporter authenticates, aggregates known statuses, and groups unknown statuses as other against a mocked Express API.
+PASS Aggregate output excludes the synthetic email, credentials, notes, and record IDs from the mock.
+PASS Mock HTTP 401 stops the exporter without emitting a report.
+PASS Deployment wrapper aborts when the EBS path is not a mountpoint.
+
+The checks used a cloud scratch workspace. They did not start Docker,
+connect to EC2 or upload an object to S3.

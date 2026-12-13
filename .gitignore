@@ -33,3 +33,6 @@ Thumbs.db
 *.log
 .aws/
 coverage/
+
+# Local MongoDB bind mount
+data/

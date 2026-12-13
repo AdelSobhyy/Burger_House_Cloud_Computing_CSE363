@@ -1,0 +1,43 @@
+digraph BurgerHouse {
+  graph [rankdir=TB, bgcolor="white", pad=0.22, nodesep=0.32, ranksep=0.50,
+         fontname="DejaVu Sans", labelloc=t, label="Burger House on AWS\nVerified resources and application data flows", fontsize=21];
+  node [shape=box, style="rounded,filled", fillcolor="#eff6ff", color="#55708e",
+        fontname="DejaVu Sans", fontsize=11, margin="0.13,0.09"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#4c627b", fontcolor="#2a4058"];
+  customer [label="Customer and team browser"];
+  admin [label="Authorized administrator"];
+  s3 [label="Private S3 bucket\nVersioned aggregate reports"];
+  role [label="LabInstanceProfile\nLabRole"];
+  snapshots [label="EBS snapshot and temporary restore\nRestored marker verified"];
+  subgraph cluster_vpc {
+    label="burger-house-vpc  |  us-east-1";
+    color="#608ea7"; style="rounded"; fontsize=13; labeljust=l;
+    igw [label="Internet Gateway\nPublic default route"];
+    subgraph cluster_public {
+      label="Public subnet 10.42.1.0/24  |  us-east-1a";
+      color="#83a7b6"; style="rounded"; fontsize=12; labeljust=l;
+      sg [label="burger-house-web-sg\nTCP 80 and 22 from approved IPv4"];
+      subgraph cluster_ec2 {
+        label="burger-house-ec2  |  t3.small  |  Ubuntu 24.04";
+        color="#91a5b3"; style="rounded"; fontsize=12; labeljust=l;
+        nginx [label="Nginx / React\nFrontend container"];
+        express [label="Express\nBackend container"];
+        mongo [label="MongoDB\nInternal container"];
+        export [label="AWS CLI report export"];
+        nginx -> express [label="Compose web network"];
+        express -> mongo [label="Compose data network"];
+        express -> export [label="Authorized counts"];
+      }
+      ebs [label="Attached 10 GiB EBS data volume\nMounted ext4 for MongoDB"];
+    }
+    private [label="Private subnet 10.42.2.0/24\nVPC-local route only"];
+  }
+  customer -> igw [label="HTTP demo"];
+  admin -> igw [label="SSH"];
+  igw -> sg;
+  sg -> nginx [label="TCP 80"];
+  role -> export [label="Temporary AWS credentials"];
+  export -> s3 [label="Put / Get object"];
+  mongo -> ebs [label="Bind mount"];
+  ebs -> snapshots [label="Snapshot and sample restore"];
+}
