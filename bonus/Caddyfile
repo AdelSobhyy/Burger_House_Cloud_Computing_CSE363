@@ -1,0 +1,19 @@
+{
+    auto_https disable_redirects
+}
+
+{$BURGER_MCP_DOMAIN} {
+    tls {
+        issuer acme {
+            disable_http_challenge
+        }
+    }
+
+    @bonus path /mcp /agent /agent.js
+    handle @bonus {
+        reverse_proxy bonus:3100
+    }
+    handle {
+        reverse_proxy frontend:80
+    }
+}

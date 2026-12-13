@@ -1,0 +1,41 @@
+name: burger-house-bonus
+services:
+  bonus:
+    build: .
+    environment:
+      BURGER_API_URL: http://backend:5000
+      BURGER_MCP_ACCOUNTS: ${BURGER_MCP_ACCOUNTS:?configure per-user tokens}
+      BURGER_MCP_MENU: ${BURGER_MCP_MENU:?configure the menu}
+      AGENT_CHAT_URL: ${AGENT_CHAT_URL:-https://api.openai.com/v1/chat/completions}
+      AGENT_API_KEY: ${AGENT_API_KEY:-}
+      AGENT_MODEL: ${AGENT_MODEL:-gpt-4.1-mini}
+    restart: unless-stopped
+    networks: [bonus, burger-web]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3100/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+  https:
+    image: caddy:2-alpine
+    environment:
+      BURGER_MCP_DOMAIN: ${BURGER_MCP_DOMAIN:?configure domain}
+    ports:
+      - "${BURGER_HTTPS_BIND:-127.0.0.1}:443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      bonus:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [bonus, burger-web]
+networks:
+  bonus:
+  burger-web:
+    external: true
+    name: burger-house-cse363_web
+volumes:
+  caddy-data:
+  caddy-config:
