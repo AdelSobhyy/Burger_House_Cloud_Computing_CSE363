@@ -1,0 +1,58 @@
+digraph AzureBurgerHouse {
+  graph [rankdir=TB, splines=polyline, compound=true, nodesep=0.45, ranksep=0.58,
+    bgcolor="#FFFFFF", pad="0.3", fontname="DejaVu Sans", fontcolor="#142339",
+    label=<<B>Burger House on Microsoft Azure</B><BR/><FONT POINT-SIZE="12">CSE363 cloud computing | Verified deployment | Belgium Central</FONT>>, labelloc=t, fontsize=24];
+  node [shape=box, style="rounded,filled", fillcolor="#EEF3FB", color="#8BA5CC", penwidth=1.2,
+    margin="0.19,0.13", fontname="DejaVu Sans", fontcolor="#142339", fontsize=11];
+  edge [color="#4A617D", fontcolor="#304867", fontname="DejaVu Sans", fontsize=9, arrowsize=0.67];
+
+  brave [label="Brave / customer browser", fillcolor="#E3F0FF"];
+  portal [label="Azure Portal / VM Run Command\nAdministration through the VM agent", fillcolor="#F4F1FC", color="#A493C5"];
+
+  subgraph cluster_rg {
+    label="Azure Resource Group  |  burger-house-azure-rg";
+    fontname="DejaVu Sans"; fontsize=13; fontcolor="#173560"; color="#8BA5CC"; penwidth=1.4; style=rounded;
+    ip [label="Standard public IPv4 + Azure DNS\nburger-house-cse363-be.belgiumcentral.cloudapp.azure.com", fillcolor="#E3F0FF"];
+    nsg [label="NIC network security group\nTCP 80 and 443 allowed from Internet\nNo public SSH, backend or MongoDB port"];
+    subgraph cluster_vnet {
+      label="Virtual network  |  burger-house-vnet  |  172.16.0.0/16";
+      fontname="DejaVu Sans"; fontsize=12; fontcolor="#173560"; color="#9AB5D6"; style=rounded;
+      subgraph cluster_public {
+        label="public-web  |  172.16.0.0/24";
+        fontname="DejaVu Sans"; fontsize=11; color="#9AB5D6"; style=rounded;
+        subgraph cluster_vm {
+          label="burger-house-vm  |  Ubuntu 24.04 LTS  |  Standard_B2als_v2";
+          fontname="DejaVu Sans"; fontsize=10; color="#9AB5D6"; style=rounded;
+          caddy [label="Caddy\nTLS termination and HTTP redirect", fillcolor="#DDEFEA", color="#7BAE9B"];
+          nginx [label="Docker Compose frontend\nNginx serves React and proxies /api"];
+          api [label="Docker Compose backend\nExpress • TCP 5000 (internal)"];
+          mongo [label="Docker Compose database\nMongoDB • TCP 27017 (internal)"];
+          caddy -> nginx [label="127.0.0.1:8080"];
+          nginx -> api [label="Docker web network"];
+          api -> mongo [label="Docker data network"];
+        }
+      }
+      subgraph cluster_private {
+        label="private-data  |  172.16.1.0/24";
+        fontname="DejaVu Sans"; fontsize=11; color="#9AB5D6"; style=rounded;
+        private [label="Reserved subnet\nDefault outbound access disabled\nNo database VM deployed here", fillcolor="#F5F8FC", style="rounded,dashed,filled"];
+      }
+    }
+    disk [label="4 GiB Standard SSD managed data disk\nburger-house-data • LUN 0"];
+    snapshot [label="Incremental snapshot\nburger-house-data-snapshot"];
+    restore [label="Restored managed disk\nRead-only checksum test; then detached"];
+    blob [label="Azure Blob Storage\nburgerhousecse363be / burger-exports\nPrivate assets and synthetic order export", fillcolor="#F4F1FC", color="#A493C5"];
+    monitor [label="Azure Monitor\nPercentage CPU and boot diagnostics", fillcolor="#F4F1FC", color="#A493C5"];
+    ip -> nsg -> caddy;
+    mongo -> disk [label="Persistent bind mount"];
+    disk -> snapshot [label="Clean snapshot"];
+    snapshot -> restore [label="Restore and verify"];
+    { rank=same; disk; blob; monitor; }
+    caddy -> monitor [style=dashed, label="VM platform metrics", ltail=cluster_vm, constraint=false];
+    blob -> caddy [style=dashed, label="ZIP via temporary read SAS", lhead=cluster_vm, constraint=false];
+    private -> blob [style=invis];
+  }
+  { rank=same; brave; portal; }
+  brave -> ip [label="HTTPS 443"];
+  portal -> caddy [style=dashed, label="Run Command", lhead=cluster_vm];
+}
