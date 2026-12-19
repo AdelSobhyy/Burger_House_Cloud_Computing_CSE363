@@ -14,13 +14,13 @@
 
 ## Live recheck
 
-On 19 December, the same instance was running, all three AWS status checks passed, both encrypted volumes remained attached, existing services were healthy, the EBS mount and previous synthetic order were available, the snapshot remained completed, both S3 report versions were independently retrieved with AES256 and anonymous access was denied. The direct public HTTP browser attempt was blocked by the client; do not report this as a fresh exterior test. The 13 December evidence establishes the exterior paths and full T1–T8 run.
+On 19 December, the same instance was running, all three AWS status checks passed, both encrypted volumes remained attached, existing services were healthy, the EBS mount and previous synthetic order were available, the snapshot remained completed, both S3 report versions were independently retrieved with AES256 and anonymous access was denied. The first direct public HTTP browser attempt timed out. In a later same-day follow-up, an approved IPv4-specific TCP 80 security group rule restored external HTTP access. Login and signup rendered, and the external API returned `{"status":"ok"}`; all three EC2 status checks passed again. [Follow-up evidence](evidence/AWS-EXTERNAL-RECHECK-2026-12-19.txt). The complete authenticated workflow, recovery, and other T1–T8 results remain recorded as of 13 December.
 
 ## Before Canvas submission
 
 1. Team members should confirm and supply evidence for outstanding individual contributions. The table deliberately does not invent work or commits.
 2. If permitted, export a current AWS Pricing Calculator estimate using the report assumptions and track the lab credit. The manual cost estimate is explicitly labeled, not a calculator receipt.
-3. Verify the current demonstration URL from the approved client once browser access is available. EC2 public IP is dynamic; do not rely on the historical screenshot address.
+3. External demonstration URL was verified 19 December using the approved client. Recheck the current EC2 address and client IPv4 before the live demonstration; both can change and access is intentionally restricted.
 4. Review student identifiers and course-material sharing permission. The repository is currently public; ensure the teaching team can access the final submission without exposing personal details unnecessarily.
 5. Submit one accessible GitHub repository link on Canvas; no separate ZIP or slide deck is included here.
 

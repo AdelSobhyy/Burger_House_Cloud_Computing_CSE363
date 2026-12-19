@@ -1,0 +1,18 @@
+Burger House — external HTTP follow-up
+Date: 19 December 2026, approximately 20:23 Cairo time.
+Source: direct observation of AWS EC2 console and external Edge browser, transcribed; not a raw AWS CLI dump.
+
+Before: EC2 running, HTTP request timed out (ERR_CONNECTION_TIMED_OUT).
+Cause established: security group sg-0ca4c92a2aeaeed74 had HTTP sources for prior client IPv4 addresses, not the current client address.
+Approved fix: one new inbound TCP 80 HTTP rule, current approved client IPv4/32 (redacted); prior HTTP and SSH rules unchanged. AWS console reported "Inbound security group rules successfully modified". New rule ID sgr-02d4102c5840d89b6. Inbound rule count increased from 3 to 4. No broad public inbound rule was added.
+
+After, external Edge browser from approved client:
+  GET /: redirected to /login; BURGER HOUSE login page rendered.
+  Signup navigation: /signup rendered; navigation back to /login passed.
+  GET /api/healthz: visible JSON response {"status":"ok"}.
+  EC2 i-022ba5d1aaa3d77dd: Running.
+  System status: Check passed.
+  Instance status: Check passed.
+  EBS status: Check passed.
+
+Scope: read-only browser verification except the approved security group update. No test accounts, orders, snapshots, or infrastructure resources created. No authenticated workflow was rerun in this follow-up; prior evidence retains those results. External access remains limited to approved sources and may require updating the current client's /32 after their public IP changes. Credentials, current client IP, and session identifiers omitted.

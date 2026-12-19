@@ -43,3 +43,8 @@ Reproduction steps use the checked-in [AWS scripts](../../scripts/aws) and [depl
 4. Storage lead shows EBS persistence, the restored marker hash and S3 version retrieval.
 5. Automation lead runs the CLI script and explains cost and cleanup.
 6. Testing lead shows failure diagnosis, recovery, successful rerun, and the evidence log.
+
+
+## 19 December later external HTTP follow-up
+
+The initial browser request timed out. The current client's IPv4 was absent from the inbound rules. With approval, a single client-specific IPv4 /32 rule for TCP 80 was added; all prior HTTP and SSH rules were preserved. A fresh external browser reached the login page, navigated to signup and back, and `/api/healthz` returned `{"status":"ok"}`. All three EC2 status checks passed. This confirms the public reachability component of T1 from the approved client; authenticated order creation, disruptive tests and recovery were not rerun in this browser follow-up. See [sanitized external recheck](evidence/AWS-EXTERNAL-RECHECK-2026-12-19.txt).

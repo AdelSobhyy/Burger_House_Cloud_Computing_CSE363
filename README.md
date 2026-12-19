@@ -18,7 +18,7 @@ Start with the [final technical report (PDF)](docs/Milestone-C/Burger_House_Mile
 | Test results, cost and contributions | [Verification matrix](docs/Milestone-C/VERIFICATION.md), [editable report](docs/Milestone-C/REPORT.md), [final readiness checklist](docs/Milestone-C/FINAL-READINESS.md) |
 | AWS automation | [`scripts/aws/`](scripts/aws/) |
 
-The original 13 December 2026 cloud tests record passes for T1–T8. On 19 December the same EC2 was confirmed running with 3/3 status checks, healthy containers, mounted EBS, the prior persisted synthetic order, a completed retained snapshot and two protected S3 versions. The new external-browser HTTP request was blocked by the client; the 13 December exterior path test remains the recorded evidence. The technical report labels the cost as a planning estimate and unconfirmed individual contributions as pending.
+The original 13 December 2026 cloud tests record passes for T1–T8. On 19 December the same EC2 was confirmed running with 3/3 status checks, healthy containers, mounted EBS, the prior persisted synthetic order, a completed retained snapshot and two protected S3 versions. The initial external-browser request on 19 December timed out because the current client IPv4 was not permitted by the security group. Following an approved, narrow TCP 80 rule for that client, the login and registration pages rendered and the public API returned `{"status":"ok"}`. See the [external-access follow-up](docs/Milestone-C/evidence/AWS-EXTERNAL-RECHECK-2026-12-19.txt). The technical report labels the cost as a planning estimate and unconfirmed individual contributions as pending.
 
 ## Architecture
 
