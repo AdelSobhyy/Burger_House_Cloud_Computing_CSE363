@@ -1,0 +1,124 @@
+BURGER HOUSE | MILESTONE C LIVE RECHECK
+19 December 2026, circa 17:49 UTC / 19:49 Cairo
+AWS Academy Learner Lab, us-east-1
+
+Selected observations transcribed from the authorized AWS console and EC2
+Systems Manager Session Manager terminal. Not a full raw terminal dump.
+Account number, session identifier, bucket name and credentials withheld.
+No AWS infrastructure was created, stopped, reconfigured or deleted.
+
+1. EC2 console observations
+Instance: i-022ba5d1aaa3d77dd (burger-house-ec2)
+State: Running; instance type: t3.small; Availability Zone: us-east-1a
+AMI: ami-0a084a1652a5603a3 (Ubuntu 24.04 AMD64)
+VPC: vpc-0396f12c1b67946a2
+Subnet: subnet-06286df8f80a042ff (burger-house-public)
+Security group: sg-0ca4c92a2aeaeed74 (burger-house-web-sg)
+IAM role: LabRole; IMDSv2: Required; CPU credits: standard
+System status: Check passed
+Instance status: Check passed
+EBS status: Check passed
+Root: vol-03f6f9ff7029202b1, 16 GiB, In-use, Attached, Encrypted: Yes
+Data: vol-0a5e7da71ab4aa875, 10 GiB, In-use, Attached, Encrypted: Yes
+Public address changed after lab restart (obtain current address from console).
+SSM ping status: Online; connection status: Connected.
+
+2. Read-only Compose and API checks on EC2
+Commands (from /opt/burger-house):
+  sudo bash scripts/aws/compose.sh ps --all
+  curl -fsS --max-time 8 http://127.0.0.1/api/healthz
+  findmnt -n -o SOURCE,TARGET,FSTYPE --mountpoint /srv/burger-house-data
+  sudo docker stats --no-stream --format 'table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}'
+
+Selected output:
+2026-12-19T17:49:02+00:00
+frontend   Up 4 minutes (healthy)   0.0.0.0:80->80/tcp
+backend    Up 4 minutes (healthy)   5000/tcp
+mongodb    Up 4 minutes (healthy)   27017/tcp
+mongo-init Exited (0) 6 days ago
+API health: {"status":"ok"}
+Data mount: /dev/nvme1n1 /srv/burger-house-data ext4
+Point-time Docker stats (CPU, MEM USAGE / LIMIT):
+frontend  0.00%   10.8MiB / 1.861GiB
+backend   12.07%  91.15MiB / 1.861GiB
+mongodb   0.43%   279.4MiB / 1.861GiB
+
+3. Existing synthetic order persistence
+The deployed source archive omitted the newer live-test .cjs helper. The
+operator used its equivalent read-only order retrieval via the existing
+synthetic verification state and normal application login/API (no password
+or token printed, no new orders created). The state file was piped into
+the backend container; the expected ID/status were verified.
+Selected output:
+PASS existing synthetic order 6b1de645081f76283e3e3cad completed
+
+4. IAM and retained EBS snapshot
+Commands:
+  aws sts get-caller-identity --query Arn --output text
+  aws ec2 describe-snapshots --region us-east-1 --snapshot-ids snap-0f84aac3a7a569cb2
+  aws organizations describe-organization (classified denial without printing account data)
+Selected output:
+Lab identity: arn:aws:sts::[account]:assumed-role/LabRole/i-022ba5d1aaa3d77dd
+{
+  "Snapshot": "snap-0f84aac3a7a569cb2",
+  "State": "completed",
+  "Volume": "vol-0a5e7da71ab4aa875",
+  "Size": 10,
+  "Encrypted": true
+}
+PASS Organizations read denied: AccessDeniedException
+
+5. S3 versioning / protected sharing
+Commands:
+  aws s3api get-bucket-versioning --bucket "$b"
+  aws s3api get-public-access-block --bucket "$b"
+  aws s3api list-object-versions --bucket "$b" --prefix reports/order-summary.json
+  aws s3api get-object --bucket "$b" --key reports/order-summary.json --version-id VERSION /dev/null
+  aws --no-sign-request s3api get-object --bucket "$b" --key reports/order-summary.json /dev/null
+The project bucket was resolved from the existing account inventory. A
+first selector had a shell-quoting error; the corrected read-only selector
+successfully selected the project bucket, and the following output was observed.
+{
+  "Status": "Enabled"
+}
+{
+  "PublicAccessBlockConfiguration": {
+    "BlockPublicAcls": true,
+    "IgnorePublicAcls": true,
+    "BlockPublicPolicy": true,
+    "RestrictPublicBuckets": true
+  }
+}
+{
+  "Version": ".Kcism5Gs9Ns6sRPL7SseI2HaKLIMZtF",
+  "Latest": true
+}
+{
+  "Version": "MXWxvyxmEQl_vHMI8FBRihXQ0rfdl0Hs",
+  "Latest": false
+}
+Retrieved both versions independently:
+{"Version":"MXWxvyxmEQl_vHMI8FBRihXQ0rfdl0Hs","Encryption":"AES256"}
+{"Version":".Kcism5Gs9Ns6sRPL7SseI2HaKLIMZtF","Encryption":"AES256"}
+PASS anonymous S3 object read denied
+
+6. Host port publication and representative logs
+Docker inspect queried HostConfig.PortBindings for each service.
+frontend: {"80/tcp":[{"HostIp":"0.0.0.0","HostPort":"80"}]}
+backend: {}
+mongodb: {}
+
+Selected log lines (internal client addresses removed for publication):
+backend-1 | Connected to MongoDB
+backend-1 | Server is running on http://localhost:5000
+frontend-1 | [19/Dec/2026:17:49:03 +0000] "GET /api/healthz HTTP/1.1" 200 15 "-" "curl/8.5.0" "-"
+frontend-1 | [19/Dec/2026:17:49:46 +0000] "GET /api/order/mine HTTP/1.1" 200 362 "-" "node" "-"
+
+LIMITATIONS
+The browser client blocked the direct public HTTP request today; this is
+not proof of a network failure or an external success. The 13 December
+external HTTP success and blocked paths remain the dated evidence. A new
+snapshot/restore, new report upload, forced recreation and failure injection
+were not performed in this follow-up. The snapshot and two object versions
+from the 13 December run were confirmed retained and accessible. The earlier
+restore marker checksum comparison remains the backup/restore evidence.

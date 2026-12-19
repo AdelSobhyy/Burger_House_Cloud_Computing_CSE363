@@ -1,0 +1,67 @@
+Burger House | Week 13 technical checkpoint
+AWS Academy Learner Lab | us-east-1
+Captured at 02:50 Cairo time on 13 December 2026
+The authorized client IPv4 address was redacted.
+
+Read-only AWS CLI operations
+- ec2 describe-instances --instance-ids i-022ba5d1aaa3d77dd
+- ec2 describe-route-tables --route-table-ids rtb-0dffee01dd60fe958 rtb-0f1fc9a9ecc77565c
+- ec2 describe-security-groups --group-ids sg-0ca4c92a2aeaeed74
+
+Selected output returned by the CLI
+2026-12-13T02:50:12.0060964+02:00
+{
+    "Instance": "i-022ba5d1aaa3d77dd",
+    "State": "running",
+    "Type": "t3.small",
+    "AZ": "us-east-1a",
+    "Vpc": "vpc-0396f12c1b67946a2",
+    "Subnet": "subnet-06286df8f80a042ff"
+}
+[
+    {
+        "Table": "rtb-0f1fc9a9ecc77565c",
+        "Subnet": [
+            "subnet-00e98858fc6054381"
+        ],
+        "Routes": [
+            {
+                "CIDR": "10.42.0.0/16",
+                "Gateway": "local",
+                "State": "active"
+            }
+        ]
+    },
+    {
+        "Table": "rtb-0dffee01dd60fe958",
+        "Subnet": [
+            "subnet-06286df8f80a042ff"
+        ],
+        "Routes": [
+            {
+                "CIDR": "10.42.0.0/16",
+                "Gateway": "local",
+                "State": "active"
+            },
+            {
+                "CIDR": "0.0.0.0/0",
+                "Gateway": "igw-06afd79e706d7074d",
+                "State": "active"
+            }
+        ]
+    }
+]
+[
+    {
+        "Port": 80,
+        "IPv4Prefix": [
+            "[redacted]/32"
+        ]
+    },
+    {
+        "Port": 22,
+        "IPv4Prefix": [
+            "[redacted]/32"
+        ]
+    }
+]

@@ -63,3 +63,9 @@ Docker Engine 29.6.2 and Compose 5.3.1. Build, startup, customer and staff authe
 - AWS reported the instance stopped, then running after an explicit start.
 - The instance received public IPv4 address `44.201.0.92` after restart. TCP 80 and 22 are available from the approved demonstration source.
 - The EBS ext4 filesystem remounted at `/srv/burger-house-data`. The HTTP health endpoint returned healthy automatically, and the customer retrieved synthetic order `6b1de645081f76283e3e3cad` with its final `completed` status.
+
+## 19 December 2026 live read-only recheck
+
+The same EC2, VPC, subnet, security group and role were confirmed in the Console; EC2 was running and all three status checks passed. Session Manager confirmed the three healthy Compose services, completed provisioning service, EBS mount, host-local API health and retrieval of the prior synthetic order in `completed` state. The retained encrypted EBS snapshot remained completed. Both previous S3 object versions were independently retrieved using the role; versioning and all public access blocks were still enabled, objects used AES256, an anonymous request was denied, and the Organizations read was denied. Only frontend TCP 80 was published by Compose. Selected application access and connection logs were recorded.
+
+See the [19 December live recheck output](evidence/AWS-LIVE-RECHECK-2026-12-19.txt) and [indexed original screenshots and CLI output](evidence/README.md). A fresh exterior HTTP request was blocked by the browser client, so it was not independently verified on this date; the 13 December exterior network results remain historical evidence. The independent restore, service-outage test and stop/start were not repeated during the nondisruptive recheck. No new resources were created.

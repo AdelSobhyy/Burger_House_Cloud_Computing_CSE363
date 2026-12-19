@@ -20,6 +20,21 @@ The repository’s 30 November 2026 local verification and an isolated 13 Decemb
 
 Reproduction steps use the checked-in [AWS scripts](../../scripts/aws) and [deployment runbook](DEPLOYMENT.md). Shell variables and uppercase arguments are placeholders for the approved lab resources. For the earlier local run and its exact outcomes, see the [30 November checkpoint log](../Milestone-B/INITIAL-VERIFICATION.md).
 
+## 19 December 2026 follow-up (read-only)
+
+| Test | Recheck observation |
+|---|---|
+| T1 | Host-local health returned `{"status":"ok"}` and stored order was readable. Direct external browser request was blocked by the client; exterior test not rerun successfully. |
+| T2 | Three long-running Compose services healthy, one-time initialization exited 0. |
+| T3 | Existing encrypted EBS volume mounted at `/srv/burger-house-data`; previously written synthetic order returned completed. No new forced recreation/restart. |
+| T4 | Both retained versions retrieved via role; AES256, versioning enabled, all public blocks enabled, anonymous read denied. |
+| T5 | Existing encrypted 10 GiB snapshot remained completed. Independent restore/checksum evidence is dated 13 December; not repeated. |
+| T6 | Frontend TCP 80 published, backend and MongoDB no host bindings; Organizations read denied. External TCP probe not rerun. |
+| T7 | Read-only CLI inventory and S3 reads confirmed; no new export written. |
+| T8 | No disruptive outage injection on 19 December. Earlier full pass retained. |
+
+[Selected live evidence and log excerpts](evidence/AWS-LIVE-RECHECK-2026-12-19.txt). The historical complete T1-T8 run remains dated 13 December.
+
 ## 12–15 minute demo
 
 1. Architect introduces the ordering workflow and explains the topology and trade-offs.

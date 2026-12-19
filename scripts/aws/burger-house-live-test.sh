@@ -38,12 +38,14 @@ order_test verify
 logs="$(compose logs --tail 6 frontend backend)"
 printf '%s\n' "$logs" | sed -E 's/[[:alnum:].%+_-]+@[[:alnum:].-]+/[redacted-email]/g'
 aws sts get-caller-identity --query Arn --output text | sed -E 's/[0-9]{12}/[account]/g'
-if denied="$(aws iam get-account-authorization-details --max-items 1 --query IsTruncated 2>&1)"; then
-  echo 'IAM denial test returned success; record the effective role permissions.'
+if denied="$(aws organizations describe-organization 2>&1)"; then
+  echo 'IAM denial test returned success; the denial requirement remains unverified.' >&2
+  exit 1
 elif [[ "$denied" == *AccessDenied* ]]; then
-  echo 'PASS LabRole denied IAM GetAccountAuthorizationDetails.'
+  echo 'PASS LabRole denied Organizations DescribeOrganization.'
 else
-  printf 'IAM denial could not be classified: %s\n' "$denied"
+  printf 'IAM denial could not be classified: %s\n' "$denied" >&2
+  exit 1
 fi
 key=reports/order-summary.json
 scratch="$(mktemp -d)"
